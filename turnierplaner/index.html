@@ -149,6 +149,24 @@ table.tb{font-size:calc(14px*var(--fs)*1.2)}.tb th{font-size:calc(12px*var(--fs)
 .nfo .nbs2>:last-child{justify-self:end}
 .nfo .nsl,.nfo .nbt{width:100%;max-width:calc(104px*var(--fs))}.nsl{display:block;width:calc(104px*var(--fs))}
 .nbt{width:calc(104px*var(--fs));height:calc(40px*var(--fs));border-radius:99px;border:2px solid var(--nac);background:none;color:var(--nac);font:inherit;font-size:calc(15px*var(--fs));font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0}.nbt.f{background:var(--ac);border-color:var(--ac);color:var(--on)}.nbt .mi{width:1.2em;height:1.2em}
+/* Zustandsfarben A: eine Farbe pro Zustand */
+:root{--nrt:#fdeeee;--nrf:#d12f2f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nrt:#3a2323}}
+:root[data-theme="dark"]{--nrt:#3a2323}
+.nc.nop{--sx:var(--tx);--so:var(--tx);--sf2:var(--tx);border-color:var(--su)}
+.nc.nrun,.nc.nps{--sx:var(--rd);--so:var(--rd);--sf2:var(--nrf);--sp:var(--ngb)}
+.nc.ned{--sx:var(--at);--so:var(--nac);--sf2:var(--ac);--sp:var(--ab)}
+.nc.nend{--sx:var(--tx);--so:var(--tx)}
+.nc.nps{border:2px solid var(--rd);border-left:5px solid var(--rd);padding:11px 13px 13px 14px}
+.nc.ned{border:2px solid var(--nac);border-left:5px solid var(--nac);padding:11px 13px 13px 14px}
+.nop .ntm .clk,.nps .ntm .clk{color:var(--tx)}.ntm .clk.warn{color:var(--rd)}
+.npl.st{background:var(--sp);color:var(--sx)}
+.ng.ml .nt{background:var(--nrt);color:var(--tx)}.nps .ng.ml .nt{background:var(--ntg);color:var(--tx)}
+.ng.mq .nt{background:var(--tl);color:var(--tx)}
+.nc .nt b{color:var(--sx)}
+.nc .nbt{border-color:var(--so);color:var(--so)}.nc .nbt.f{background:var(--sf2);border-color:var(--sf2);color:var(--on)}
+.nc .nund{color:var(--sx)}
+.nc .nbe{color:var(--tx)}
 .ro .nc .nfo,.ro .nc [data-a="play"]{display:none!important}.ro .nc .nt{pointer-events:none}
 </style></head><body><div id="app"></div>
 <script>
@@ -302,9 +320,9 @@ const ft=(un,l,r)=>`<div class="nfo"><button class="nund${un?'':' hid'}" data-a=
 const tt=fmt(m.el);
 if(m.s==='o')return `<div class="c nc nop">${hd(clk(t,m,i,'idle'),'')}<div class="ng mo"><div class="nt"><span class="nn">${A}</span></div><span class="nsl">${bt('play','play','Starten',0)}</span><div class="nt r"><span class="nn">${B}</span></div></div></div>`;
 if(m.s==='e'){const pk=m.ko&&m.sa===m.sb&&m.pa!=null&&m.pa!==m.pb;return `<div class="c nc nend"><div class="nh ne"><span class="nl ne1"><span>Feld ${m.f}</span><span class="npl">Beendet</span></span><span class="ntm"><span class="npl">${tt}</span></span><button class="nbe" data-a="reopen" data-i="${i}">Bearbeiten</button></div>${tl(m.sa,m.sb,'me','button')}${pk?`<div class="ndu" style="text-align:center;margin-top:6px">n. E. ${m.pa} : ${m.pb}</div>`:''}${undec(m)?'<div style="text-align:center"><button class="lk" data-a="tie" data-i="'+i+'">Sieger festlegen</button></div>':''}</div>`}
-if(m.s==='b')return `<div class="c nc ned">${hd(`<span class="sp">${tt}</span>`,'<span class="npl run">Bearbeiten</span>')}${tl(m.sa,m.sb,'mq','button')}${ft(1,bt('play','play','Weiter',0),bt('fix','check','Fertig',1))}</div>`;
+if(m.s==='b')return `<div class="c nc ned">${hd(`<span class="sp">${tt}</span>`,'<span class="npl st">Bearbeiten</span>')}${tl(m.sa,m.sb,'mq','button')}${ft(1,bt('play','play','Weiter',0),bt('fix','check','Fertig',1))}</div>`;
 const run=m.s==='l',o=ov(t,m);
-const pill=run?`<span class="npl run"><span class="dot pulse" aria-hidden="true"></span>Läuft</span>`:`<span class="npl run">Pausiert</span>`;
+const pill=run?`<span class="npl st"><span class="dot pulse" aria-hidden="true"></span>Läuft</span>`:`<span class="npl st">Pausiert</span>`;
 return `<div class="c nc ${run?'nrun':'nps'}">${hd(clk(t,m,i,run?'run':'idle'),pill)}${tl(m.sa,m.sb,'ml','button')}${ft(1,bt('play',run?'pause':'play',run?'Pause':'Weiter',0),bt('askstop','stop','Ende',1))}</div>`}
 const card=(t,m,i)=>{let h=(S.ds==='neu'?card0n:card0)(t,m,i).replace('<div class="c','<div id="m'+i+'" class="c');if(t.mode==='gk'&&!m.ko)h=h.replace('Feld '+m.f,'Feld '+m.f+' · Gr. '+L[m.gi]);return h};
 const gkey=(t,m)=>m.ko?(m.p3?'p':'k'+m.r):t.mode==='gk'?'g':'r'+m.r,gidx=(t,k)=>t.m.map((m,i)=>i).filter(i=>gkey(t,t.m[i])===k&&!pend(t.m[i]));
