@@ -276,11 +276,11 @@ o.m.forEach(m=>{const kk=m.p3?'p':m.r;cn[kk]=(cn[kk]||0)+1});const ix={};
 o.m.forEach(m=>{const kk=m.p3?'p':m.r;ix[kk]=(ix[kk]||0)+1;m.x=1;const fin=!m.p3&&m.r===Rl;
 m.pt=m.p3?'Spiel um Platz '+(a+2):fin?'Spiel um Platz '+a:rname(Rl,m.r)+' · Plätze '+a+'–'+b;
 m.lb=(m.p3?'Pl. '+(a+2):fin?'Pl. '+a:rsh(Rl,m.r)+(cn[kk]>1?' '+ix[kk]:'')+' ('+a+'–'+b+')');delete m.p3});return o.m}
-function koMatches(t,o){const {N,seeds}=koSeeds2(t),I=ksInfo(t),F=t.F,m0=t.m.length,main=buildKO(seeds,F,!!o.p3,m0);let all=main.m.slice();
-const off=()=>m0+all.length;
-I.lo.forEach(L=>{const md=(o.lo||{})[L.r];if(!md||md==='none')return;const ids=[];main.m.forEach((m,i)=>{if(m.r===L.r&&!m.p3)ids.push(m0+i)});
-if(md==='single'||L.K<4||!ispw(L.K)){all=all.concat(extBuild([{l:ids[0]},{l:ids[1]}],F,false,off(),L.a))}else all=all.concat(extBuild(ids.map(i=>({l:i})),F,true,off(),L.a))});
-if(o.nq==='single'||o.nq==='mini'){if(o.nq==='mini'&&ispw(I.M)&&I.M>=4)all=all.concat(extBuild(I.nq,F,true,off(),I.a));else for(let j=0;j+1<I.M;j+=2)all=all.concat(extBuild([I.nq[j],I.nq[j+1]],F,false,off(),I.a+j))}
+function koMatches(t,o){const {N,seeds}=koSeeds2(t),I=ksInfo(t),F=t.F,m0=t.m.length;let all=[];
+if(o.nq==='single'||o.nq==='mini'){if(o.nq==='mini'&&ispw(I.M)&&I.M>=4)all=all.concat(extBuild(I.nq,F,true,m0+all.length,I.a));else for(let j=0;j+1<I.M;j+=2)all=all.concat(extBuild([I.nq[j],I.nq[j+1]],F,false,m0+all.length,I.a+j))}
+const mo=m0+all.length,main=buildKO(seeds,F,!!o.p3,mo);all=all.concat(main.m);
+I.lo.forEach(L=>{const md=(o.lo||{})[L.r];if(!md||md==='none')return;const ids=[];main.m.forEach((m,i)=>{if(m.r===L.r&&!m.p3)ids.push(mo+i)});
+if(md==='single'||L.K<4||!ispw(L.K)){all=all.concat(extBuild([{l:ids[0]},{l:ids[1]}],F,false,m0+all.length,L.a))}else all=all.concat(extBuild(ids.map(i=>({l:i})),F,true,m0+all.length,L.a))});
 return {all,main}}
 function startKO(t,o){o=o||{p3:t.p3,lo:{},nq:'none'};const r=koMatches(t,o);t.m=t.m.concat(r.all);t.bs=r.main.bs;t.R=r.main.R;t.p3=!!o.p3;t.koStarted=true;sync(t)}
 function rank(t){if(!t.mode||t.mode==='rr')return table(t).map(x=>({n:x.n,s:x.p+' Punkte'}));
